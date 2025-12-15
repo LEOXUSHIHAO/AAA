@@ -1,0 +1,168 @@
+-- MySQL dump 10.13  Distrib 8.0.31, for Win64 (x86_64)
+--
+-- Host: localhost    Database: internet_cafe_system
+-- ------------------------------------------------------
+-- Server version	8.0.26
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!50503 SET NAMES utf8mb4 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+--
+-- Table structure for table `cost_record`
+--
+
+DROP TABLE IF EXISTS `cost_record`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `cost_record` (
+  `cost_id` int NOT NULL AUTO_INCREMENT COMMENT '消费ID',
+  `record_id` int NOT NULL COMMENT '上机记录ID（关联login_record表）',
+  `total_cost` decimal(10,2) NOT NULL COMMENT '总费用',
+  `pay_time` datetime DEFAULT NULL COMMENT '结算时间',
+  `pay_status` varchar(20) NOT NULL COMMENT '支付状态（已结算/未结算）',
+  PRIMARY KEY (`cost_id`),
+  KEY `fk_cost_record` (`record_id`),
+  CONSTRAINT `fk_cost_record` FOREIGN KEY (`record_id`) REFERENCES `login_record` (`record_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='消费记录表';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `cost_record`
+--
+
+LOCK TABLES `cost_record` WRITE;
+/*!40000 ALTER TABLE `cost_record` DISABLE KEYS */;
+INSERT INTO `cost_record` VALUES (1,1,13.00,'2025-12-14 19:39:24','已支付'),(2,1,18.40,'2025-12-14 20:33:42','已支付'),(3,1,18.40,'2025-12-14 20:34:08','已支付'),(4,1,18.50,'2025-12-14 20:34:22','已支付'),(5,2,0.10,'2025-12-14 20:35:32','已支付'),(6,3,0.10,'2025-12-14 20:48:23','已支付'),(7,4,0.10,'2025-12-14 20:53:45','已支付');
+/*!40000 ALTER TABLE `cost_record` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `login_record`
+--
+
+DROP TABLE IF EXISTS `login_record`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `login_record` (
+  `record_id` int NOT NULL AUTO_INCREMENT COMMENT '记录ID',
+  `user_id` int NOT NULL COMMENT '用户ID（关联user表）',
+  `seat_id` int NOT NULL COMMENT '机位ID（关联seat表）',
+  `login_time` datetime NOT NULL COMMENT '上机时间',
+  `logout_time` datetime DEFAULT NULL COMMENT '下机时间',
+  `is_end` tinyint NOT NULL DEFAULT '0' COMMENT '是否结束（0-未结束，1-已结束）',
+  PRIMARY KEY (`record_id`),
+  KEY `fk_login_user` (`user_id`),
+  KEY `fk_login_seat` (`seat_id`),
+  CONSTRAINT `fk_login_seat` FOREIGN KEY (`seat_id`) REFERENCES `seat` (`seat_id`),
+  CONSTRAINT `fk_login_user` FOREIGN KEY (`user_id`) REFERENCES `user` (`user_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=20 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='上机记录表';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `login_record`
+--
+
+LOCK TABLES `login_record` WRITE;
+/*!40000 ALTER TABLE `login_record` DISABLE KEYS */;
+INSERT INTO `login_record` VALUES (1,1,1,'2025-12-14 17:29:21','2025-12-14 20:34:22',0),(2,2,2,'2025-12-14 20:35:11','2025-12-14 20:35:32',0),(3,1,3,'2025-12-14 20:48:14','2025-12-14 20:48:23',0),(4,1,4,'2025-12-14 20:53:36','2025-12-14 20:53:45',1),(5,1,1,'2025-12-15 17:43:29',NULL,0),(6,1,1,'2025-12-15 17:43:29',NULL,0),(7,1,1,'2025-12-15 17:43:29',NULL,0),(8,1,1,'2025-12-15 17:43:29',NULL,0),(9,1,1,'2025-12-15 17:43:29',NULL,0),(10,1,1,'2025-12-15 17:47:05',NULL,0),(11,1,1,'2025-12-15 17:47:05',NULL,0),(12,1,1,'2025-12-15 17:47:05',NULL,0),(13,1,1,'2025-12-15 17:47:05',NULL,0),(14,1,1,'2025-12-15 17:47:05',NULL,0),(15,1,1,'2025-12-15 17:49:49',NULL,0),(16,1,1,'2025-12-15 17:49:49',NULL,0),(17,1,1,'2025-12-15 17:49:49',NULL,0),(18,1,1,'2025-12-15 17:49:49',NULL,0),(19,1,1,'2025-12-15 17:49:49',NULL,0);
+/*!40000 ALTER TABLE `login_record` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `rate_info`
+--
+
+DROP TABLE IF EXISTS `rate_info`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `rate_info` (
+  `rate_id` int NOT NULL AUTO_INCREMENT COMMENT '费率ID',
+  `seat_type` varchar(20) NOT NULL COMMENT '机位类型（关联seat表的seat_type）',
+  `hourly_rate` decimal(10,2) NOT NULL COMMENT '每小时费率',
+  `update_time` datetime DEFAULT NULL COMMENT '更新时间',
+  PRIMARY KEY (`rate_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='费率信息表';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `rate_info`
+--
+
+LOCK TABLES `rate_info` WRITE;
+/*!40000 ALTER TABLE `rate_info` DISABLE KEYS */;
+INSERT INTO `rate_info` VALUES (1,'普通座',10.00,'2025-12-14 17:21:33'),(2,'豪华座',20.00,'2025-12-14 17:21:33');
+/*!40000 ALTER TABLE `rate_info` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `seat`
+--
+
+DROP TABLE IF EXISTS `seat`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `seat` (
+  `seat_id` int NOT NULL AUTO_INCREMENT COMMENT '机位ID',
+  `seat_num` varchar(20) NOT NULL COMMENT '机位编号',
+  `seat_type` varchar(20) NOT NULL COMMENT '机位类型',
+  `seat_status` tinyint NOT NULL DEFAULT '0' COMMENT '机位状态（0-空闲，1-占用）',
+  `fault_status` tinyint NOT NULL DEFAULT '0' COMMENT '故障状态（0-正常，1-故障）',
+  PRIMARY KEY (`seat_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='机位信息表';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `seat`
+--
+
+LOCK TABLES `seat` WRITE;
+/*!40000 ALTER TABLE `seat` DISABLE KEYS */;
+INSERT INTO `seat` VALUES (1,'A01','普通座',0,0),(2,'A02','豪华座',0,0),(3,'B01','普通座',0,0),(4,'B02','豪华座',0,0),(5,'C01','普通座',0,0),(6,'C02','豪华座',0,0),(7,'D01','普通座',0,0),(8,'D02','豪华座',0,0);
+/*!40000 ALTER TABLE `seat` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `user`
+--
+
+DROP TABLE IF EXISTS `user`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `user` (
+  `user_id` int NOT NULL AUTO_INCREMENT COMMENT '用户ID',
+  `user_name` varchar(50) NOT NULL COMMENT '用户名',
+  `password` varchar(50) NOT NULL COMMENT '登录密码',
+  `balance` decimal(10,2) NOT NULL DEFAULT '0.00' COMMENT '账户余额',
+  `user_type` tinyint NOT NULL COMMENT '用户类型（0=普通用户，1=管理员）',
+  PRIMARY KEY (`user_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='用户信息表';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `user`
+--
+
+LOCK TABLES `user` WRITE;
+/*!40000 ALTER TABLE `user` DISABLE KEYS */;
+INSERT INTO `user` VALUES (1,'张凌丰','666',86.80,0),(2,'熊俊森','999',44.60,1),(3,'ldc','888',1000.00,0);
+/*!40000 ALTER TABLE `user` ENABLE KEYS */;
+UNLOCK TABLES;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
+-- Dump completed on 2025-12-15 20:15:06

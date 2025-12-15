@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <!-- 项目基本信息 -->
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>com.internetcafe</groupId> <!-- 自定义项目组ID -->
+    <artifactId>internet-cafe-system</artifactId> <!-- 项目唯一标识 -->
+    <version>1.0-SNAPSHOT</version> <!-- 版本号 -->
+    <name>InternetCafeSystem</name> <!-- 项目名称 -->
+    <description>网吧计费管理系统</description> <!-- 项目描述 -->
+
+    <!-- 核心配置：指定Java版本为8（解决钻石运算符兼容问题） -->
+    <properties>
+        <maven.compiler.source>8</maven.compiler.source> <!-- 源码编译版本 -->
+        <maven.compiler.target>8</maven.compiler.target> <!-- 目标字节码版本 -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding> <!-- 编码格式 -->
+    </properties>
+    <!-- 新增：所有依赖必须放在这个标签内 -->
+    <dependencies>
+        <!-- MySQL JDBC驱动 -->
+        <dependency>
+            <groupId>mysql</groupId>
+            <artifactId>mysql-connector-java</artifactId>
+            <version>8.0.30</version> <!-- 注意：版本号中不要有空格，8.0.30 而不是 8.0. 30 -->
+        </dependency>
+    </dependencies>
+
+
+</project>
